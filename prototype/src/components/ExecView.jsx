@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { computeMetrics, aggregateSentiment, prioritySort } from "../core.js";
-import { formatINR, BandChip, SentimentChip, EmptyState } from "./common.jsx";
+import { formatINR, BandChip, EmptyState } from "./common.jsx";
 import { CaseRow } from "./AgentView.jsx";
 
 function useCountUp(target, ms = 1000) {
@@ -240,7 +240,6 @@ export default function ExecView({ state, onOpenCase }) {
         </section>
       </div>
 
-      <SentimentChip sentiment={null} /> {/* keeps import tree tidy for lint-free build */}
     </div>
   );
 }

@@ -41,6 +41,21 @@ export default function App() {
   const [paymentLinkId, setPaymentLinkId] = useState(null);
   const [heroOpen, setHeroOpen] = useState(true);
 
+  // HUD keyboard shortcuts: A / M / E switch role views (ignored while typing)
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+      const k = e.key.toLowerCase();
+      if (k === "a") setRole("agent");
+      else if (k === "m") setRole("manager");
+      else if (k === "e") setRole("exec");
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   const casesAnim = useCountUp(state.cases.length);
   const cities = new Set(state.cases.map((c) => c.city)).size;
   const queued = state.outbox.filter((o) => o.status === "QUEUED").length;
@@ -62,13 +77,14 @@ export default function App() {
 
       <header className="app-header">
         <div className="brand">
-          <span className="logo-mark">₹</span>
-          <span className="wordmark">Recover<b>IQ</b></span>
-          <span className="brand-tag">AI debt collections · Banks &amp; NBFCs</span>
+          <span className="logo-lockup" aria-label="RecoverIQ">
+            <span className="lk-main">RECOVER</span><span className="lk-iq">IQ</span>
+          </span>
+          <span className="brand-tag">AI DEBT COLLECTIONS · BANKS &amp; NBFCs</span>
         </div>
 
         <nav className="role-tabs" aria-label="Role views">
-          {[["agent", "Field Agent"], ["manager", "Manager"], ["exec", "Executive"]].map(([v, label]) => (
+          {[["agent", "[A] Agent"], ["manager", "[M] Manager"], ["exec", "[E] Executive"]].map(([v, label]) => (
             <button key={v} className={`tab ${role === v ? "active" : ""}`} onClick={() => setRole(v)}>{label}</button>
           ))}
         </nav>
@@ -90,6 +106,7 @@ export default function App() {
       {heroOpen ? (
         <section className="hero">
           <p className="eyebrow">Hack UP 2026 · Open Innovation · Selected PS: AI-Powered Debt Collections</p>
+          <p className="radar-chip">LIVE RADAR: LUCKNOW HQ · 26.85°N 80.91°E · 75 DISTRICTS · 6 HUBS</p>
           <h1>One case. One trail.<br /><span className="grad-animated">Full visibility.</span></h1>
           <p className="hero-sub">
             Overdue accounts in, ranked work queues out — explainable risk scores, pin-code allocation,
@@ -109,6 +126,13 @@ export default function App() {
             {DEMO_STEPS.map(([n, t, d]) => (
               <div className="hero-step" key={n}><span className="step-n">{n}</span><b>{t}</b><small>{d}</small></div>
             ))}
+          </div>
+          <div className="marquee" aria-hidden="true">
+            <div className="marquee-track">
+              {Array.from({ length: 8 }).map((_, i) => (
+                <span key={i}>ONE CASE ✦ ONE TRAIL ✦ FULL VISIBILITY ✦ WEBHOOK-CONFIRMED ✦&nbsp;</span>
+              ))}
+            </div>
           </div>
         </section>
       ) : (
