@@ -139,3 +139,11 @@ flowchart LR
 
 ## 3. Data model (core tables)
 `cases` (unique loan_account_id, status, score+reasons JSONB, rules_version, version), `agents`, `assignments`, `interactions` (call/visit/note/nudge/PTP), `promises`, `payments` (unique idempotency key, gateway ids), `nudges`, `audit_log` (append-only), `rules_versions`.
+
+## 4. Future scope
+
+The prototype↔production table (§1) is the contract; the phased plan (full detail in `SUBMISSION_ABSTRACT.md` §5):
+1. **Real rails:** FastAPI + PostgreSQL serving `core.js` unchanged, JWT/RBAC, Razorpay live webhooks (server-side HMAC), WhatsApp Business API/MSG91 sends, server cron for PTP/nudge schedulers.
+2. **Lender integration:** LMS/core-banking APIs replacing CSV, bureau signals, DPDP retention/opt-out sync.
+3. **Intelligence:** Indic STT provider (Awadhi/Bhojpuri), governed ML propensity model with SHAP reasons (rules as auditable fallback), multilingual sentiment model.
+4. **Scale:** multi-branch rollout, agency management, settlement/OTS + SARFAESI/Section-138 legal workflows, dual-control cash collection, IVR/voicebot channel, Hindi UI.

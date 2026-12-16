@@ -49,6 +49,30 @@ React PWA + Python/FastAPI (prototype: logic isolated so it ports server-side un
 
 Week-1 pilot: one branch, one product, CSV intake beside the existing LMS. Success metrics: cure rate by risk band, cost per recovery, % visits GPS-verified, broken-promise escalation closure, zero out-of-window contacts. Then multi-branch → LMS API + bureau signals → portfolio-level sentiment early-warning. RecoverIQ also aligns with Track 01's vernacular mandate through its Hindi-first voice notes (Awadhi/Bhojpuri/Indic STT roadmap).
 
-## 5. Demo (3 minutes)
+## 5. Future scope — from prototype to production pilot
+
+The prototype runs all business logic end-to-end in the browser; external rails are simulated behind production-shaped interfaces because they need lender/gateway credentials unavailable in a hackathon. The roadmap replaces each simulation without changing the core logic (`core.js` moves server-side unchanged):
+
+**Phase 1 — Real rails (pilot-ready backend)**
+- Backend API + PostgreSQL: `core.js` scoring/dedup/allocation/caps/webhook logic served server-side — real multi-device sync (agent phone, manager desktop, executive dashboard on **one shared case record**), replacing browser `localStorage`.
+- Authentication & enforcement: JWT login with server-side RBAC (Agent / L2 / L1 / Executive), replacing the role-switcher persona; masking and least-privilege enforced by the API, not the UI.
+- Payments: Razorpay **live keys** with server-side HMAC-SHA256 webhook verification — a real ₹1 test payment confirms a case in the pilot; reconciliation reports and refund handling.
+- Messaging: WhatsApp Business API / MSG91 (with template approval + DLT scrubbing) behind the same `send()` interface; real delivery/open/click callbacks feed engagement signals. Email receipts sent for real.
+- Server-side schedulers: promise-to-pay breach detection and nudge dispatch become cron jobs (today they run on app load / in-browser), with quiet-hours and frequency caps enforced server-side.
+
+**Phase 2 — Lender integration**
+- LMS / core-banking API integration (CSV intake today → Finacle/FinnOne-class connectors), bureau signals (CIBIL/ExperCRIF/Equifax attributes as scoring inputs), and dpd recomputation from the system of record.
+- DPDP operations: configurable retention/archival jobs, data-subject requests, consent/opt-out sync from the lender CRM.
+
+**Phase 3 — Intelligence upgrades**
+- Indic speech-to-text provider (e.g., Sarvam-class) for Hindi **Awadhi/Bhojpuri dialect** notes (browser `hi-IN` recognition today), with speaker-language detection.
+- Governed propensity model trained on the lender's real outcomes (gradient boosting + SHAP reason codes replacing/augmenting rules, champion–challenger against the rule scorecard) — the learning loop's data is logged from day one; rules remain the auditable fallback.
+- Multilingual sentiment model replacing today's transparent keyword lexicon, validated against note outcomes.
+
+**Phase 4 — Scale & legal depth**
+- Multi-branch → multi-region rollout (the 6 UP hub cities first), agency/recovery-partner management, settlement/OTS matrices, and SARFAESI / Section-138 legal workflow tracking for hard-bucket cases.
+- Cash-collection module with dual-control receipting (deliberately out of scope in the prototype — link/UPI-only is leakage-resistant), IVR/voicebot as an additional self-cure channel, and a Hindi UI toggle for agents and borrowers.
+
+## 6. Demo (3 minutes)
 
 Upload CSV → dedup + ranked queue with reasons → low-risk case receives a Hindi nudge + payment link; high-risk case auto-assigns to the nearest senior agent → agent works offline, GPS check-in, records the borrower's Hindi voice note → borrower pays; case flips to PAID_CONFIRMED only on webhook → a broken promise escalates; the executive sentiment map updates. *One case. One trail. Full visibility.*

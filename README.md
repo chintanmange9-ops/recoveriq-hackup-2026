@@ -56,6 +56,19 @@ This is a hackathon prototype: the payment gateway (Razorpay test flow) and What
 
 **Pilot path:** one branch, CSV intake beside the existing LMS → measure cure-rate by band, cost per recovery, GPS-verified visits, zero out-of-window contacts → multi-branch LMS API + governed propensity model trained on real outcomes (today: transparent rules + manager-reviewed learning loop).
 
+## Future scope (simulated today → production)
+
+| Prototype today | Future scope |
+|---|---|
+| Browser-only store (`localStorage`), role-switcher personas | FastAPI + PostgreSQL backend, JWT auth with server-side RBAC, real multi-device sync on one shared case record |
+| Simulated Razorpay-style checkout; internally signed demo webhook | Razorpay live keys, server-side HMAC webhook verification, reconciliation + refunds |
+| Nudge simulator (nothing actually sent) | WhatsApp Business API / MSG91 with template approval, real delivery/open/click callbacks |
+| Browser `hi-IN` speech recognition; keyword sentiment lexicon | Indic STT provider (Awadhi/Bhojpuri dialects); governed ML propensity model with SHAP reason codes trained on lender outcomes |
+| CSV intake; breach detection on app load | LMS/core-banking APIs (Finacle/FinnOne-class), bureau signals, server cron schedulers for PTP escalation & nudges |
+| Link/UPI-only payments (deliberate) | Add dual-control cash collection, IVR/voicebot channel, settlement/OTS and SARFAESI/Section-138 legal workflows at scale |
+
+Full phased roadmap: [`docs/SUBMISSION_ABSTRACT.md` §5](docs/SUBMISSION_ABSTRACT.md).
+
 ## Team
 
 [Add team name + members/roles here before submitting.]
