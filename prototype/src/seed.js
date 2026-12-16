@@ -166,8 +166,10 @@ export function buildSeed(now = new Date()) {
   const dispute2 = cases.find((c) => c.status === "DIGITAL_TRACK" && c.dpd >= 31);
   if (dispute2) { dispute2.status = "DISPUTED"; dispute2.disputeOwner = "Collections L2"; }
 
-  // A few pre-confirmed payments so dashboards/leaderboard are alive (still computed from data)
-  const paidPool = cases.filter((c) => c.status === "DIGITAL_TRACK").slice(0, 6);
+  // Pre-confirmed payments so dashboards/leaderboard are alive (still computed from data).
+  // Stride-picked across the digital pool so all 6 hub cities are represented.
+  const digitalPool = cases.filter((c) => c.status === "DIGITAL_TRACK");
+  const paidPool = digitalPool.filter((_, idx) => idx % Math.max(1, Math.floor(digitalPool.length / 18)) === 0).slice(0, 18);
   for (const c of paidPool) {
     const amount = Math.min(c.outstanding, c.emi * Math.max(1, c.missedEmis));
     c.status = "PAID_CONFIRMED";

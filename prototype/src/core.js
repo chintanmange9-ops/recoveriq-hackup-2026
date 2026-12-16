@@ -34,6 +34,13 @@ export function computeDPD(dueDateISO, now = new Date()) {
   return Math.max(0, Math.floor((today - due) / 86400000));
 }
 
+/** Amount currently due on a case: EMI arrears (missed EMIs), capped at outstanding. */
+export function amountDue(c) {
+  if (!c) return 0;
+  const byEmi = c.emi > 0 ? c.emi * Math.max(1, c.missedEmis || 1) : c.outstanding;
+  return Math.min(c.outstanding || byEmi, byEmi);
+}
+
 export function bucketForDPD(dpd) {
   if (dpd <= 30) return "SMA-0";
   if (dpd <= 60) return "SMA-1";
@@ -303,7 +310,7 @@ export function findBrokenPromises(cases, now = new Date()) {
  */
 export function computeMetrics(cases, agents, payments, { agentCostTotal = 0 } = {}) {
   const recoveredAmount = payments.filter((p) => p.status === "PAID_CONFIRMED").reduce((s, p) => s + p.amount, 0);
-  const dueAmount = cases.reduce((s, c) => s + (c.outstanding || 0), 0);
+  const dueAmount = cases.reduce((s, c) => s + amountDue(c), 0); // amounts currently due (EMI arrears), not total outstanding
   const ageing = { "SMA-0": 0, "SMA-1": 0, "SMA-2": 0, "NPA": 0 };
   for (const c of cases) ageing[bucketForDPD(c.dpd)]++;
   const leaderboard = agents.map((a) => {
@@ -327,7 +334,7 @@ export function computeMetrics(cases, agents, payments, { agentCostTotal = 0 } =
     costPer100Recovered: recoveredAmount ? Math.round((agentCostTotal / recoveredAmount) * 10000) / 100 : null,
     ageing,
     leaderboard,
-    escalationCount: cases.filter((c) => c.status === "ESCALATED" || (c.promises || []).some((p) => p.status === "BROKEN")).length,
+    escalationCount: cases.filter((c) => c.status === "ESCALATED" || c.status === "DISPUTED" || (c.promises || []).some((p) => p.status === "BROKEN")).length,
   };
 }
 

@@ -6,20 +6,15 @@
 import { useEffect, useRef, useState } from "react";
 import {
   DEFAULT_RULES, ingestRows, applyScore, channelFor, allocateCase,
-  canSendNudge, signWebhook, confirmPayment, sentimentClassify, findBrokenPromises,
+  canSendNudge, signWebhook, confirmPayment, sentimentClassify, findBrokenPromises, amountDue,
 } from "./core.js";
+export { amountDue };
 import { buildSeed } from "./seed.js";
 
 const LS_KEY = "recoveriq_prototype_v1";
 export const DEMO_SECRET = "demo_secret_do_not_use_in_production"; // production: server-side HMAC secret
 const uid = (p) => `${p}_${Math.random().toString(36).slice(2, 9)}_${Date.now().toString(36)}`;
 const nowISO = () => new Date().toISOString();
-
-export function amountDue(c) {
-  if (!c) return 0;
-  const byEmi = c.emi > 0 ? c.emi * Math.max(1, c.missedEmis || 1) : c.outstanding;
-  return Math.min(c.outstanding || byEmi, byEmi);
-}
 
 export function parseCSV(text) {
   const rows = [];
