@@ -1,0 +1,16 @@
+# Local-only working files (never pushed)
+FINTECH.pdf
+SOLUTION_PLAN.md
+
+# Dependencies / build
+node_modules/
+dist/
+prototype/node_modules/
+prototype/dist/
+
+# Env & misc
+.env
+.env.*
+*.local
+.DS_Store
+Thumbs.db
