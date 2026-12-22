@@ -41,6 +41,8 @@ No API keys needed. State persists in `localStorage`; use **Reset demo** (top-ri
 | `prototype/src/components/` | Agent worklist, Case 360 drawer (voice/GPS/outcomes), Manager console (intake, allocation, escalations), Executive bento dashboard + sentiment intelligence, borrower payment page |
 | `docs/SUBMISSION_ABSTRACT.md` | Stage-1 submission abstract (paste-ready) |
 | `docs/ARCHITECTURE_AND_WIREFRAMES.md` | Architecture diagram, trust invariants, wireframes, prototype↔production mapping |
+| `docs/DISCUSSION_NOTES.md` | Innovation position (Samadhan Desk), OSS-60% plan, detailed honest-scope inventory, source reconciliation, decision log |
+| `docs/THIRD_PARTY_NOTICES.md` | Every open-source component used/planned, with license (updated per adoption commit) |
 
 ## Trust invariants (tested)
 
